@@ -601,7 +601,7 @@
           <h2 id="detailTitle" class="font-mono text-2xl sm:text-3xl font-semibold text-bone break-words">${esc(cName(c))}</h2>
           <div class="pt-2 flex items-center gap-3">${tryBtn(c)}${favBtn(c, "lg")}${copyBtn(c.id, "name", t("copy"))}</div>
         </div>
-        <p class="text-base sm:text-lg leading-relaxed text-bone-dim mt-3">${hl(cDesc(c))}</p>
+        <p class="text-base sm:text-lg/7 leading-relaxed text-bone-dim mt-3">${hl(cDesc(c))}</p>
 
         ${c.risk === "danger" ? `
         <div class="mt-6 rounded-xl overflow-hidden border border-blood/50" role="note">

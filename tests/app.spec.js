@@ -378,6 +378,19 @@ test("la terminal habla el idioma de la página", async ({ page }) => {
 });
 
 // ---------------------------------------------------------------- Seguridad
+test("los estilos de Tailwind se aplican: colores del tema, diálogo centrado y cursor de los botones", async ({ page }) => {
+  const paper = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--c-paper").trim().replaceAll(" ", ", "));
+  await expect(page.locator("body")).toHaveCSS("background-color", `rgb(${paper})`);
+  await expect(page.locator("#btnVars")).toHaveCSS("cursor", "pointer");
+  await page.locator("#btnVars").click();
+  const { left, right } = await page.locator("#varsDialog").evaluate((d) => {
+    const r = d.getBoundingClientRect();
+    return { left: r.left, right: document.documentElement.clientWidth - r.right };
+  });
+  expect(Math.abs(left - right)).toBeLessThanOrEqual(1);
+  expect(left).toBeGreaterThan(0);
+});
+
 test("la política de seguridad (CSP) está activa y no bloquea nada legítimo", async ({ page }) => {
   await page.addInitScript(() => {
     window.__csp = [];

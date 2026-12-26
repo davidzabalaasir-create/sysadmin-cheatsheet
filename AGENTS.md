@@ -14,6 +14,7 @@ Web estática que funciona como biblioteca y cheat sheet de comandos para admini
 
 ```
 index.html                         Maquetación (clases de Tailwind compiladas en assets/tailwind.css)
+assets/src/input.css               Entrada y configuración de Tailwind 4 (fuentes, colores y ajustes base); no hay tailwind.config.js
 assets/styles.css                  Variables de color de los temas claro y oscuro y estilos complementarios
 assets/theme.js                    Fija el tema (<html data-theme>) antes del primer pintado; se carga en <head>
 assets/app.js                      Lógica en JavaScript vanilla: filtros, búsqueda, ficha, copiar, favoritos/recientes, práctica, PDF, idioma
@@ -49,6 +50,7 @@ node scripts/make-icons.js     # iconos y assets/og-image.png (scripts/icon.html
 ```
 
 - **Sin conexión (PWA):** `sw.js` guarda en caché los archivos de `ASSETS` (con conexión siempre pide JS/CSS/datos a la red). Si añades un archivo que la web necesita, añádelo a esa lista.
+- **Capas de CSS:** las clases de Tailwind 4 van en `@layer` y `assets/styles.css` no, así que sus reglas siempre ganan a una clase que toque la misma propiedad. No dupliques una propiedad en los dos sitios.
 - **Al publicar una versión:** sube a la vez `VERSION` en `sw.js`, `version` en `assets/data.js` y `APP_VERSION` en `assets/version-guard.js` (estas dos últimas deben coincidir; la validación lo comprueba). Si no coinciden en el navegador, la página limpia la caché antigua y recarga una vez.
 - **Idioma:** todo texto de interfaz nuevo va en `assets/i18n.js` (en `es` y `en`) y se usa con `t("clave")`; en HTML con `data-i18n`, `data-i18n-html` o `data-i18n-attr="atributo:clave"`. Todo comando nuevo necesita su traducción en `data-en.js` o la validación falla.
 - **Seguridad:** `index.html` tiene una CSP estricta (`script-src 'self'`, sin `'unsafe-inline'`): **no añadas scripts, estilos ni manejadores `on*=` en línea**; usa archivos en `assets/`. Escapa con `esc()` todo dato que vaya a `innerHTML`. Las GitHub Actions van fijadas por SHA. Informe: `docs/seguridad/AUDITORIA.md`.

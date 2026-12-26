@@ -1,4 +1,9 @@
-/* Entrada de Tailwind. Se compila a assets/tailwind.css con: npm run build:css */
+/* Entrada y configuración de Tailwind 4. Se compila a assets/tailwind.css con: npm run build:css
+ * Hay que recompilar tras cambiar clases en index.html o assets/app.js. */
+
+@import "tailwindcss" source(none);
+@source "../../index.html";
+@source "../app.js";
 
 /* Fuentes alojadas en el propio sitio (assets/fonts), sin depender de Google Fonts */
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
@@ -10,6 +15,37 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme inline {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Los colores salen de variables CSS (assets/styles.css) para tener tema claro y oscuro.
+   * paper = fondos, bone = texto, accent = color de marca, warn = precaución / Linux,
+   * sky = Windows y parámetros, sage = seguro / red, blood = peligro, code = bloques de código. */
+  --color-paper: rgb(var(--c-paper));
+  --color-paper-2: rgb(var(--c-paper-2));
+  --color-paper-3: rgb(var(--c-paper-3));
+  --color-paper-line: rgb(var(--c-line));
+  --color-paper-line2: rgb(var(--c-line-2));
+  --color-bone: rgb(var(--c-bone));
+  --color-bone-dim: rgb(var(--c-bone-dim));
+  --color-bone-mute: rgb(var(--c-bone-mute));
+  --color-accent: rgb(var(--c-accent));
+  --color-accent-soft: rgb(var(--c-accent) / 0.13);
+  --color-warn: rgb(var(--c-warn));
+  --color-warn-soft: rgb(var(--c-warn) / 0.13);
+  --color-sky: rgb(var(--c-sky));
+  --color-sky-soft: rgb(var(--c-sky) / 0.13);
+  --color-sage: rgb(var(--c-sage));
+  --color-blood: rgb(var(--c-blood));
+  --color-blood-soft: rgb(var(--c-blood) / 0.12);
+  --color-code: rgb(var(--c-code));
+}
+
+@layer base {
+  /* Tailwind 4 ya no pone el cursor de mano en los botones, ni centra los <dialog>,
+     ni quita el aspecto nativo del buscador. */
+  button:not(:disabled) { cursor: pointer; }
+  dialog { margin: auto; }
+  [type="search"] { appearance: textfield; }
+}
