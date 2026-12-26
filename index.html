@@ -52,13 +52,14 @@
       <header class="order-1 lg:order-none flex items-center gap-2 px-5 pt-4 pb-1 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-2 lg:gap-y-4 lg:px-4 lg:pt-5 lg:pb-4">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2.5">
-            <!-- Logo: el prompt de la terminal (mismo dibujo que assets/icons/favicon.svg, con los colores del tema) -->
-            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+            <!-- Logo: el prompt de la terminal (mismo dibujo que assets/icons/favicon.svg, con los colores del tema).
+                 En móviles de menos de 360 px se oculta para que quepa el título. -->
+            <svg class="max-[360px]:hidden w-8 h-8 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
               <rect x="1" y="1" width="62" height="62" rx="14" class="fill-paper-3 stroke-paper-line2" stroke-width="2"/>
               <path d="M19 21 L31 32 L19 43" fill="none" class="stroke-accent" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M36 44 H46" fill="none" class="stroke-bone" stroke-width="6.5" stroke-linecap="round"/>
             </svg>
-            <h1 id="brand" aria-label="Sysadmin" class="font-sans font-semibold tracking-tight text-[1.7rem] leading-none lg:text-2xl/8 text-bone">
+            <h1 id="brand" aria-label="Sysadmin" class="font-sans font-semibold tracking-tight text-[1.45rem] min-[380px]:text-[1.7rem] leading-none lg:text-2xl/8 text-bone">
               Sys<em class="not-italic text-accent">admin</em>
             </h1>
           </div>
