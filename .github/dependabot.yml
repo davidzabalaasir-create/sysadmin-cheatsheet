@@ -13,6 +13,11 @@ updates:
     groups:
       dependencias-desarrollo:
         patterns: ["*"]
+    # Tailwind 4 cambia la configuración y la forma de compilar los estilos.
+    # Quitar este bloque cuando se migre.
+    ignore:
+      - dependency-name: "tailwindcss"
+        versions: [">=4"]
 
   - package-ecosystem: github-actions
     directory: /
