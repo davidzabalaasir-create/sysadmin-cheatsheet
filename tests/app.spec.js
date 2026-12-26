@@ -378,6 +378,20 @@ test("la terminal habla el idioma de la página", async ({ page }) => {
 });
 
 // ---------------------------------------------------------------- Seguridad
+test("en móviles estrechos el título no se monta sobre los botones de la cabecera", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "solo móvil");
+  await expect(page.locator("#brand .decrypt-ch")).toHaveCount(0); // espera a que acabe la animación del título
+  for (const width of [320, 340, 359, 360, 375, 379, 380, 393]) {
+    await page.setViewportSize({ width, height: 740 });
+    const gap = await page.evaluate(() => {
+      const text = document.createRange();
+      text.selectNodeContents(document.getElementById("brand"));
+      return document.getElementById("btnTerm").getBoundingClientRect().left - text.getBoundingClientRect().right;
+    });
+    expect(gap, `separación a ${width} px`).toBeGreaterThanOrEqual(6);
+  }
+});
+
 test("los estilos de Tailwind se aplican: colores del tema, diálogo centrado y cursor de los botones", async ({ page }) => {
   const paper = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--c-paper").trim().replaceAll(" ", ", "));
   await expect(page.locator("body")).toHaveCSS("background-color", `rgb(${paper})`);
