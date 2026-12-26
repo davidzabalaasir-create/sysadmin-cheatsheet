@@ -1,7 +1,9 @@
-/* Sysadmin — estilos complementarios a Tailwind */
+/* Sysadmin — estilos complementarios a Tailwind
+ * Las clases de Tailwind 4 van en capas (@layer), así que las reglas de este archivo, que no
+ * están en ninguna, siempre ganan a una clase de Tailwind que toque la misma propiedad. */
 
 /* ------------------------------------------------------------ Temas (paleta «Esmeralda»)
- * Los colores de Tailwind (tailwind.config.js) leen estas variables, en formato «R G B».
+ * Los colores de Tailwind (assets/src/input.css) leen estas variables, en formato «R G B».
  * El tema lo fija assets/theme.js en <html data-theme="dark|light"> antes del primer pintado. */
 :root, [data-theme="dark"] {
   color-scheme: dark;
@@ -40,7 +42,13 @@
   position: absolute; top: 0; bottom: 0; z-index: 10;
   display: flex; align-items: center; transition: opacity .2s;
 }
-.rail-arrow[hidden] { display: flex; opacity: 0; pointer-events: none; }
+.rail-arrow[hidden] { opacity: 0; pointer-events: none; }
+/* Tailwind oculta [hidden] con !important en su capa base. Aquí la flecha se desvanece, y un
+   !important solo se puede ganar desde esa misma capa. */
+@layer base {
+  .rail-arrow[hidden] { display: flex !important; }
+  @media (min-width: 1024px) { .rail-arrow[hidden] { display: none !important; } }
+}
 .rail-btn {
   display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px;
   border: 1px solid rgb(var(--c-line-2)); background: rgb(var(--c-paper-2)); color: rgb(var(--c-bone)); transition: border-color .15s, color .15s;
@@ -186,7 +194,7 @@ input:focus-visible { outline-offset: 4px; }
 
 @media (min-width: 1024px) {
   /* En la barra lateral las categorías van en vertical: sobran las flechas del carril. */
-  .rail-arrow, .rail-arrow[hidden] { display: none; }
+  .rail-arrow { display: none; }
   #catRail > button.tab-sliding { background-color: transparent; }
 }
 

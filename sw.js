@@ -5,7 +5,7 @@
  * Las peticiones a la red usan cache: "no-cache" para revalidar con el servidor (ETag) y no
  * mezclar archivos de dos publicaciones por la caché HTTP de GitHub Pages (max-age=600). */
 const fresh = (request) => fetch(request, { cache: "no-cache" });
-const VERSION = "1.9.3";
+const VERSION = "1.10.0";
 const CACHE = `sysadmin-${VERSION}`;
 
 const ASSETS = [
