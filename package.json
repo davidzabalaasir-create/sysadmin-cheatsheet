@@ -1,6 +1,6 @@
 {
   "name": "sysadmin-cheatsheet",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "private": true,
   "description": "Sysadmin: biblioteca de comandos para administradores de sistemas (Linux y Windows).",
   "license": "MIT",
@@ -13,10 +13,10 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@fontsource/ibm-plex-mono": "^5.1.0",
-    "@fontsource/ibm-plex-sans": "^5.1.0",
-    "@fontsource/instrument-serif": "^5.1.0",
-    "@playwright/test": "^1.65.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@playwright/test": "^1.66.1",
     "tailwindcss": "^3.4.17"
   }
 }
