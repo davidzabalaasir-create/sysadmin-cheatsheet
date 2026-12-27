@@ -392,6 +392,31 @@ test("en móviles estrechos el título no se monta sobre los botones de la cabec
   }
 });
 
+test("a 320 px los nombres largos no desbordan la página, la fila ni la ficha", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "solo móvil");
+  await page.setViewportSize({ width: 320, height: 740 });
+  const { sobra, solapes } = await page.evaluate(() => ({
+    sobra: document.documentElement.scrollWidth - 320,
+    // Texto visible de la fila que se mete en la columna de los botones
+    solapes: [...document.querySelectorAll("#list .row")].filter((r) => {
+      const actions = r.querySelector(".row-actions").getBoundingClientRect();
+      return [...r.querySelectorAll(".row-main code, .row-main .line-clamp-2")].some((e) => {
+        const text = document.createRange();
+        text.selectNodeContents(e);
+        return text.getBoundingClientRect().right > actions.left;
+      });
+    }).map((r) => r.dataset.id)
+  }));
+  expect(sobra).toBeLessThanOrEqual(0);
+  expect(solapes).toEqual([]);
+  // Nombre, parámetro y requisitos más largos del dataset
+  for (const id of ["win-ad-passwordpolicy", "win-ldapsearch", "win-connect-exo"]) {
+    await page.goto(`/#${id}`);
+    await expect(page.locator(`#detail [data-copy="${id}"]`).first()).toBeVisible();
+    expect(await page.locator("#detail").evaluate((d) => d.scrollWidth - d.clientWidth), id).toBeLessThanOrEqual(0);
+  }
+});
+
 test("los estilos de Tailwind se aplican: colores del tema, diálogo centrado y cursor de los botones", async ({ page }) => {
   const paper = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--c-paper").trim().replaceAll(" ", ", "));
   await expect(page.locator("body")).toHaveCSS("background-color", `rgb(${paper})`);

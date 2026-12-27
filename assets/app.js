@@ -492,7 +492,7 @@
     const sel = c.id === state.selected;
     return `<div data-id="${c.id}" class="row group cursor-pointer w-full grid grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3 px-3 py-3 rounded-lg hover:bg-paper-2 transition" aria-current="${sel}">
       <span class="mt-0.5 grid place-items-center w-7 h-7 rounded-full border font-mono text-[11px] ${o.ring}" aria-hidden="true">${o.letter}</span>
-      <button type="button" data-id="${c.id}" class="row-main min-w-0 text-left rounded" aria-current="${sel}">
+      <button type="button" data-id="${c.id}" class="row-main min-w-0 text-left rounded wrap-anywhere" aria-current="${sel}">
         <span class="flex items-baseline gap-2 flex-wrap">
           <code class="font-mono text-[15px] font-medium ${sel ? "text-accent" : "text-bone"}">${hl(cName(c))}</code>
           <span class="font-mono text-[11px] text-bone-mute"><span class="sr-only">${esc(osName(c.os))}, </span>${SHELL[c.shell]}</span>
@@ -598,7 +598,7 @@
       <div class="px-5 sm:px-8 py-7">
         <p class="font-mono text-[11px] text-bone-mute mb-2">${SHELL[c.shell]}</p>
         <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <h2 id="detailTitle" class="font-mono text-2xl sm:text-3xl font-semibold text-bone break-words">${esc(cName(c))}</h2>
+          <h2 id="detailTitle" class="font-mono text-2xl sm:text-3xl font-semibold text-bone wrap-anywhere">${esc(cName(c))}</h2>
           <div class="pt-2 flex items-center gap-3">${tryBtn(c)}${favBtn(c, "lg")}${copyBtn(c.id, "name", t("copy"))}</div>
         </div>
         <p class="text-base sm:text-lg/7 leading-relaxed text-bone-dim mt-3">${hl(cDesc(c))}</p>
@@ -616,7 +616,7 @@
         ${c.requires ? `
         <div class="mt-6 flex gap-3 rounded-lg border border-sky/30 bg-sky-soft px-4 py-3">
           <span class="font-mono text-[11px] uppercase tracking-widest text-sky pt-0.5 shrink-0">${esc(t("detail.requires"))}</span>
-          <p class="text-sm text-bone">${hl(cReq(c))}</p>
+          <p class="text-sm text-bone wrap-anywhere">${hl(cReq(c))}</p>
         </div>` : ""}
 
         <section class="mt-9">
@@ -641,7 +641,7 @@
           ${sectionTitle("03", t("detail.flags"))}
           <dl class="divide-y divide-paper-line">
             ${c.flags.map((f, i) => `<div class="grid sm:grid-cols-[minmax(0,15rem)_1fr] gap-x-6 gap-y-1 py-2.5">
-              <dt class="font-mono text-[13px] text-sky break-words">${esc(f.flag)}</dt>
+              <dt class="font-mono text-[13px] text-sky wrap-anywhere">${esc(f.flag)}</dt>
               <dd class="text-sm text-bone-dim">${hl(cFlag(c, i))}</dd></div>`).join("")}
           </dl>
         </section>` : ""}
